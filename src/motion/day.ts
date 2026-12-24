@@ -107,6 +107,26 @@ export function initDay() {
   const labels = () => document.querySelectorAll<HTMLElement>('[data-clock-label]');
   const heldEls = () => document.querySelectorAll<HTMLElement>('[data-held]');
 
+  // La tinta se funde en vez de saltar. Si el scroll vuelve atrás a mitad, sigue desde el tono actual.
+  const tone = { v: 0 }; // 0 = clara, 1 = oscura
+  const light = hex(LIGHT), dark = hex(DARK);
+  const mix = (t: number) => `rgb(${light.map((v, i) => Math.round(lerp(v, dark[i], t))).join(' ')})`;
+  const paint = () => {
+    root.style.setProperty('--c-fg', mix(tone.v));
+    root.style.setProperty('--c-on', mix(1 - tone.v));
+  };
+  function fadeInk(to: number, instant: boolean) {
+    gsap.killTweensOf(tone);
+    if (instant) {
+      tone.v = to;
+      paint();
+      root.classList.remove('is-inking');
+      return;
+    }
+    root.classList.add('is-inking'); // pausa las transiciones de color propias (hover): si no, irían con retraso
+    gsap.to(tone, { v: to, duration: 0.6, ease: 'sine.inOut', onUpdate: paint, onComplete: () => root.classList.remove('is-inking') });
+  }
+
   function measure() {
     sunSize = sun?.offsetWidth ?? sunSize;
     lastXY = '';
@@ -154,9 +174,9 @@ export function initDay() {
       if (header) header.style.backgroundColor = bgHex;
       theme?.setAttribute('content', bgHex);
       if (ink !== lastInk) {
+        const first = !lastInk; // al cargar o cambiar de página no hay nada que fundir
         lastInk = ink;
-        root.style.setProperty('--c-fg', ink);
-        root.style.setProperty('--c-on', ink === DARK ? LIGHT : DARK);
+        fadeInk(ink === DARK ? 1 : 0, first);
       }
     }
     // Sol
@@ -191,6 +211,8 @@ export function initDay() {
     hourNow = target;
     lastClock = '';
     lastHeld = '';
+    lastInk = '';
+    lastBg = '';
     apply();
   }
 
