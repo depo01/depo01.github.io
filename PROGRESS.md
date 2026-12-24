@@ -1,6 +1,6 @@
 # Portafolio Josué Batista: estado y siguientes pasos
 
-Última actualización: 2026-11-12. **Publicado** en GitHub Pages: https://depo01.github.io/
+Última actualización: 2026-12-24. **Publicado** en GitHub Pages: https://depo01.github.io/
 
 ## Qué es
 Portafolio "el día entero como página": el scroll recorre un día (amanecer cobalto → noche) y el sol se detiene en la sección de trabajo ("Detenido +HH:MM"). Idea: detener el reloj de quien repite la misma tarea.
@@ -48,6 +48,11 @@ Para ver el build: servir `dist` en el puerto 4400 (`node <skill>/scripts/serve.
 - Si hay que regenerar el CV desde Word, la marca de agua también debe quitarse allí (*Diseño → Marca de agua → Quitar*) y volver a poner el enlace nuevo. Los PDF de trabajo no están en el repositorio.
 - **Testimonios** (`testimonials` en `site.ts`): se reemplazaron los dos ejemplos por tres textos: dos de Ing. Gerson Cabreja (jefe directo, Dominican Watchman National) y uno de Jeso Heredia (experto en SAP). **Son borradores redactados a partir del CV, no citas reales.**
 - **Publicación** en GitHub Pages (ver sección arriba) y cambio del dominio de marcador a `depo01.github.io`.
+
+### Sesión 2026-12-24
+- Empleo actual: ARS Primera, analista de tecnologías emergentes. Cuatro casos nuevos y categoría «IA aplicada».
+- CV regenerado desde Word (`CV_Malber_Batista_v3.docx`), sin marca de agua y con el empleo actual.
+- Corregidos desbordes de títulos en móvil y tablet, y la inicial de portada que tapaba el resumen.
 
 ## Estado de calidad (último dato medido, 2026-11-06)
 - Críticos externos: 6,9 y luego 7,7. No se repasó después de los últimos arreglos ni de las secciones nuevas.

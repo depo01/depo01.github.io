@@ -286,7 +286,7 @@ body { --t-title: clamp(2rem, 0.8rem + 3.9vw, 5.2rem); }
 .case__head { padding-top: calc(var(--header-h) + 10vh); padding-bottom: 8vh; display: grid; gap: calc(var(--u) * 2); }
 .case__flag { font-size: var(--t-s); font-weight: 700; border: 1px dashed var(--c-fg); justify-self: start; padding: 0.3em 0.8em; border-radius: 999px; }
 .case__title { font-family: var(--f-display); font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: clamp(2.6rem, 9.2vw, 11rem); letter-spacing: -0.045em; line-height: 0.86; margin-left: -0.04em; }
-@media (max-width: 767px) { .case__title { font-size: 12.5vw; } }
+@media (max-width: 767px) { .case__title { font-size: 8.6vw; } }
 .case__meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gutter); margin-top: 4vh; border-top: 1px solid var(--c-fg); padding-top: var(--u); font-size: var(--t-s); }
 .case__meta dt { color: var(--c-muted); font-weight: 600; }
 .case__meta dd { font-weight: 600; font-size: 0.9375rem; }
@@ -379,3 +379,10 @@ body { --t-title: clamp(2rem, 0.8rem + 3.9vw, 5.2rem); }
 .case__shot { display: block; width: min(100%, 60rem); height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0.5rem; margin-block: 8vh 0; }
 @media (max-width: 767px) { .filter__count { margin-left: 0; width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .row__thumb { transition: none; } .row:hover .row__thumb { transform: none; } }
+
+/* La inicial de portada queda de fondo para que el resumen se lea encima. */
+.case__glyph { opacity: 0.16; }
+@media (max-width: 767px) { .case__next .case__next-t { font-size: 8.6vw; } }
+/* Las palabras largas no ensanchan la rejilla: columnas que pueden encoger y tipografía a su medida. */
+@media (min-width: 768px) and (max-width: 1100px) { .row .row__title { font-size: 3.4vw; } }
+@media (min-width: 768px) { .method__list li { grid-template-columns: 3rem minmax(0, 1fr); } .method__list h3 { font-size: min(var(--t-l), 2.6vw); } }

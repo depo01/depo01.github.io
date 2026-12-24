@@ -155,7 +155,7 @@ export default function Home() {
         <header className="work__head">
           <h2 id="trabajo-t" className="work__title" data-split="lines">Mediodía detenido</h2>
           <p className="work__note" data-reveal="up">
-            El sol lleva <HeldCounter /> parado mientras miras. Cada caso empieza con una tarea repetida y termina con horas devueltas.
+            El sol lleva <HeldCounter /> parado mientras miras. Cada caso empieza con un problema de trabajo y termina con algo más fácil de hacer.
           </p>
         </header>
         <WorkIndex />
