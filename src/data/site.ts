@@ -216,7 +216,7 @@ export const contact = {
 };
 
 export const about = {
-  photo: '', // sin foto no se muestra nada; poner aquí la ruta de una real en public/
+  photo: '/foto-josue.png', // 96 × 96 px: se muestra a ese tamaño; con una mayor, ampliar .about__photo
   photoAlt: 'Retrato de Josué Batista',
   now: 'Hoy soy analista de tecnologías emergentes en ARS Primera, donde llevo la automatización y la IA a procesos internos.',
 };

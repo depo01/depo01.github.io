@@ -147,7 +147,7 @@ export default function Home() {
           {t.lead}
         </h2>
         <div className="about__side">
-          {about.photo && <img className="about__photo" src={about.photo} alt={about.photoAlt} width="400" height="480" loading="lazy" data-reveal="up" />}
+          {about.photo && <img className="about__photo" src={about.photo} alt={about.photoAlt} width="96" height="96" loading="lazy" data-reveal="up" />}
           <p data-reveal="up">
             {t.bio}
           </p>
