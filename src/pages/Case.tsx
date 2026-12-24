@@ -1,3 +1,4 @@
+import { Roll } from '../components/Chrome';
 import { projects, type Project } from '../data/site';
 
 export default function Case({ project: p }: { project: Project }) {
@@ -24,7 +25,8 @@ export default function Case({ project: p }: { project: Project }) {
         <figcaption>{p.summary}</figcaption>
       </figure>
 
-      <img className="case__shot" src={p.image} alt={`Imagen de prueba de ${p.title}`} width="800" height="600" loading="lazy" data-reveal="up" />
+      {p.image && <img className="case__shot" src={p.image.src} alt={p.image.alt} width="1280" height="800" loading="lazy" data-reveal="up" />}
+      {p.demo && <a className="cta case__demo" href={p.demo} data-no-transition><Roll>Probar la demo</Roll></a>}
 
       <div className="case__body" data-hour="10">
         {p.flow && (

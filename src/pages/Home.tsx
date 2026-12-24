@@ -2,7 +2,7 @@ import { memo, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { Flip } from 'gsap/Flip';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { about, categories, certs, languages, method, path, projects, services, site, stack, study, testimonials } from '../data/site';
+import { about, categories, certs, languages, method, path, projects, services, site, stack, study, type Project } from '../data/site';
 import { Roll } from '../components/Chrome';
 import { ease, prefersReducedMotion } from '../engine';
 
@@ -18,6 +18,10 @@ const HeldCounter = memo(function HeldCounter() {
   return <span className="work__held" data-held>+00:00</span>;
 });
 
+/** categories[0] = destacados, categories[1] = todos; el resto son categorías. */
+const inFilter = (p: Project, c: string) => (c === categories[0] ? !!p.featured : c === categories[1] || p.category === c);
+const HIDDEN = { display: 'none' } as const; // estado inicial; después lo gobierna el filtro
+
 /** Índice de casos con filtro por categoría. Secuencia en tres tiempos, todos en la curva del sitio:
  *  1) las filas que sobran se desvanecen y suben un poco, sin moverse del sitio;
  *  2) las que se quedan se deslizan a su nuevo lugar (Flip) y la altura de la lista se ajusta con suavidad;
@@ -28,10 +32,13 @@ function WorkIndex() {
   const settled = useRef(false);
   const target = useRef(categories[0]);
   const tl = useRef<gsap.core.Timeline | null>(null);
-  const count = cat === categories[0] ? projects.length : projects.filter((p) => p.category === cat).length;
+  const count = projects.filter((p) => inFilter(p, cat)).length;
 
   const itemsOf = () => [...(listRef.current?.children ?? [])] as HTMLElement[];
-  const visibleIn = (li: HTMLElement, c: string) => c === categories[0] || li.dataset.cat === c;
+  const visibleIn = (li: HTMLElement, c: string) => {
+    const p = projects.find((x) => x.slug === li.dataset.slug);
+    return !!p && inFilter(p, c);
+  };
 
   /** Deja la lista en su estado final al instante (también al interrumpir una animación). */
   function settle() {
@@ -100,9 +107,8 @@ function WorkIndex() {
       </div>
       <ul className="index" ref={listRef}>
         {projects.map((p) => (
-          <li key={p.slug} data-cat={p.category} data-reveal="up">
+          <li key={p.slug} data-slug={p.slug} data-reveal="up" style={p.featured ? undefined : HIDDEN}>
             <a className="row" href={`/work/${p.slug}/`}>
-              <img className="row__thumb" src={p.image} alt="" width="800" height="600" loading="lazy" />
               <span className="row__org">{p.label}</span>
               <span className="row__title">{p.title}</span>
               <span className="row__kind">{p.kind}</span>
@@ -138,7 +144,7 @@ export default function Home() {
           Se dice que Josué detuvo el sol. Yo me conformo con detener el reloj de quien repite la misma tarea cada día.
         </h2>
         <div className="about__side">
-          <img className="about__photo" src={about.photo} alt={about.photoAlt} width="400" height="480" loading="lazy" data-reveal="up" />
+          {about.photo && <img className="about__photo" src={about.photo} alt={about.photoAlt} width="400" height="480" loading="lazy" data-reveal="up" />}
           <p data-reveal="up">
             Desarrollo aplicaciones completas, de la base de datos a la interfaz, y rediseño procesos manuales para que corran solos. Lo que automatizo con código queda pensado para replicarse en Make, n8n o Zapier.
           </p>
@@ -201,19 +207,7 @@ export default function Home() {
         </ul>
       </section>
 
-      <section id="testimonios" className="voices" data-hour="17.5" data-hour-end="18" aria-labelledby="testimonios-t">
-        <h2 id="testimonios-t" className="voices__title" data-split="lines">Lo que dicen</h2>
-        <ul className="voices__list">
-          {testimonials.map((t, i) => (
-            <li key={i} data-reveal="up">
-              <blockquote>{t.q}</blockquote>
-              <p className="voices__who">{t.who}<span>{t.role}</span></p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section id="estudios" className="study" data-hour="18" data-hour-end="19" aria-labelledby="estudios-t">
+      <section id="estudios" className="study" data-hour="17.5" data-hour-end="19" aria-labelledby="estudios-t">
         <h2 id="estudios-t" className="study__title" data-split="lines">Estudios</h2>
         <div className="study__col" data-reveal="up">
           <h3>Formación</h3>

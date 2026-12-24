@@ -21,7 +21,9 @@ export type Project = {
   title: string;
   kind: string;
   category: string; // para el filtro del índice
-  image: string; // IMAGEN DE PRUEBA en public/work/: reemplazar por capturas reales
+  featured?: boolean; // aparece en «Destacados», la vista inicial del índice
+  image?: { src: string; alt: string }; // solo capturas reales, con datos ficticios
+  demo?: string; // enlace a una demo que se puede probar
   org: string;
   label: string; // etiqueta corta de la fila del índice
   period: string;
@@ -39,8 +41,8 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: 'licencias-bajo-control',
+    featured: true,
     category: 'Automatización',
-    image: '/work/prueba-real.jpg',
     title: 'Licencias bajo control',
     kind: 'Integración de sistemas',
     org: 'ARS Primera',
@@ -60,8 +62,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'compensacion-variable',
+    featured: true,
     category: 'Aplicaciones web',
-    image: '/work/prueba-real.jpg',
     title: 'Compensación variable',
     kind: 'Aplicación web',
     org: 'ARS Primera',
@@ -81,8 +83,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'documentos-que-se-leen',
+    featured: true,
     category: 'IA aplicada',
-    image: '/work/prueba-real.jpg',
     title: 'Documentos que se leen',
     kind: 'OCR con inteligencia artificial',
     org: 'ARS Primera',
@@ -103,7 +105,6 @@ export const projects: Project[] = [
   {
     slug: 'avisos-a-tiempo',
     category: 'Automatización',
-    image: '/work/prueba-real.jpg',
     title: 'Avisos a tiempo',
     kind: 'Automatización con n8n',
     org: 'ARS Primera',
@@ -123,8 +124,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'del-excel-al-sistema',
+    featured: true,
     category: 'Automatización',
-    image: '/work/prueba-real.jpg',
     title: 'Del Excel al sistema',
     kind: 'Automatización de procesos',
     org: 'Atlas TecnoGroup',
@@ -146,7 +147,6 @@ export const projects: Project[] = [
   {
     slug: 'dos-horas-menos',
     category: 'Datos y BI',
-    image: '/work/prueba-real.jpg',
     title: 'Dos horas menos al día',
     kind: 'Monitoreo y reportes',
     org: 'Dominican Watchman',
@@ -167,8 +167,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'crm-medico',
+    featured: true,
     category: 'Aplicaciones web',
-    image: '/work/prueba-real.jpg',
     title: 'CRM médico',
     kind: 'Aplicación web',
     org: 'Proyecto destacado',
@@ -184,48 +184,10 @@ export const projects: Project[] = [
     bg: '#ff4a2a',
     fg: '#0a0d24',
   },
-  {
-    slug: 'sistema-de-gestion-interna',
-    category: 'Aplicaciones web',
-    image: '/work/prueba-real.jpg',
-    title: 'Sistema de gestión interna',
-    kind: 'Sistema administrativo',
-    org: 'Proyecto destacado',
-    label: 'Inventario, usuarios y reportes',
-    period: 'Proyecto destacado',
-    summary: 'Un sistema administrativo con módulos de inventario, usuarios y reportes.',
-    role: 'Diseño y desarrollo full-stack',
-    stack: 'Python, SQL Server, React',
-    sections: [
-      { h: 'Qué resuelve', p: 'Un sistema administrativo para llevar el inventario, los usuarios y los reportes de una organización sin hojas sueltas.' },
-      { h: 'Cómo está hecho', p: 'Backend en Python, datos en SQL Server e interfaz en React, organizado en módulos independientes: inventario, usuarios y reportes.' },
-    ],
-    bg: '#0a0d24',
-    fg: '#f6f4ee',
-  },
-  {
-    slug: 'dashboard-analitico',
-    category: 'Datos y BI',
-    image: '/work/prueba-real.jpg',
-    title: 'Dashboard analítico empresarial',
-    kind: 'Inteligencia de negocio',
-    org: 'Proyecto destacado',
-    label: 'Power BI y varias fuentes',
-    period: 'Proyecto destacado',
-    summary: 'Paneles interactivos con datos de varias fuentes SQL y APIs externas.',
-    role: 'Modelado de datos y visualización',
-    stack: 'Power BI, SQL, APIs externas',
-    sections: [
-      { h: 'Qué resuelve', p: 'Paneles visuales e interactivos para ver el estado de una empresa en un solo lugar, sin armar el reporte a mano.' },
-      { h: 'Cómo está hecho', p: 'Power BI conectado a múltiples fuentes de datos SQL y a APIs externas.' },
-    ],
-    bg: '#bcd4ff',
-    fg: '#0a0d24',
-  },
 ];
 
-// Categorías del filtro, en el orden en que aparecen por primera vez.
-export const categories = ['Todos', ...new Set(projects.map((p) => p.category))];
+// Filtros: «Destacados» (vista inicial), «Todos» y las categorías en el orden en que aparecen.
+export const categories = ['Destacados', 'Todos', ...new Set(projects.map((p) => p.category))];
 
 export const method = [
   { n: '1', t: 'Mirar', d: 'Primero observo la tarea tal como se hace hoy: quién la repite, cuándo y con qué herramientas.' },
@@ -242,9 +204,6 @@ export const services = [
   { n: '4', t: 'IA aplicada', d: 'Prototipos con modelos de lenguaje (OpenAI API) que clasifican y resumen datos operativos.' },
 ];
 
-// ───────── DATOS DE EJEMPLO ─────────
-// Todo lo que sigue es relleno para ver el diseño. Reemplazar por datos reales antes de publicar.
-
 // Contacto: sin `formEndpoint` el formulario abre el correo del visitante (mailto).
 // Para recibir mensajes directo, poner aquí la URL de un servicio como Formspree o Web3Forms.
 export const contact = {
@@ -254,34 +213,14 @@ export const contact = {
 };
 
 export const about = {
-  photo: '/foto-placeholder.svg', // EJEMPLO: reemplazar por tu foto (public/)
-  photoAlt: 'Retrato de Josué Batista (foto de ejemplo)',
+  photo: '', // sin foto no se muestra nada; poner aquí la ruta de una real en public/
+  photoAlt: 'Retrato de Josué Batista',
   now: 'Hoy soy analista de tecnologías emergentes en ARS Primera, donde llevo la automatización y la IA a procesos internos.',
 };
 
-// BORRADORES: redactados a partir del CV, no son citas textuales. Antes de publicar en GitHub Pages,
-// cada persona debe revisarlos y aprobarlos (o darte su propio texto). Ajusta nombre/cargo si hace falta.
-export const testimonials = [
-  {
-    q: 'Cuando Josué agarra una tarea repetitiva, la convierte en un proceso que corre solo. Lo que antes nos llevaba horas cada semana hoy sale sin que nadie lo toque.',
-    who: 'Ing. Gerson Cabreja',
-    role: 'Jefe directo, Dominican Watchman National',
-  },
-  {
-    q: 'Es de los que no esperan a que se lo pidan dos veces: entiende el problema, propone una solución y la deja funcionando. Da gusto tenerlo en el equipo.',
-    who: 'Ing. Gerson Cabreja',
-    role: 'Jefe directo, Dominican Watchman National',
-  },
-  {
-    q: 'Trabajar con Josué es fácil. Hace buenas preguntas, aprende rápido y cuida los detalles, justo lo que se necesita cuando los datos y los procesos son críticos.',
-    who: 'Jeso Heredia',
-    role: 'Experto en SAP',
-  },
-];
-
 export const languages = [
   { l: 'Español', v: 'Nativo' },
-  { l: 'Inglés', v: 'Intermedio (ejemplo)' }, // EJEMPLO
+  { l: 'Inglés', v: 'Intermedio' },
 ];
 
 export const stack = [

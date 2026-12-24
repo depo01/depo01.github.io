@@ -6,8 +6,8 @@ export const setLoaderFormat = (fn: (p: number) => string) => { format = fn; };
 let exit: ((root: HTMLElement) => gsap.core.Timeline) | null = null;
 export const setLoaderExit = (fn: (root: HTMLElement) => gsap.core.Timeline) => { exit = fn; };
 
-const MIN = 0.5;
-const MAX = 2.6;
+const MIN = 0.25;
+const MAX = 1.2; // con red lenta no se espera más: el contenido ya está en el HTML
 
 function criticalAssets(): Promise<unknown>[] {
   const imgs = [...document.querySelectorAll<HTMLImageElement>('img[data-critical], [data-intro] img')];
@@ -36,7 +36,7 @@ export async function runLoader(): Promise<void> {
       const elapsed = (performance.now() - start) / 1000;
       const timeCap = Math.min(100, (elapsed / MIN) * 100);
       const goal = elapsed > MAX ? 100 : Math.min(target.v, timeCap);
-      shown.v += (goal - shown.v) * 0.12;
+      shown.v += (goal - shown.v) * 0.25;
       if (goal === 100 && shown.v > 99.5) shown.v = 100;
       // Se reescribe el MISMO nodo de texto: un nodo nuevo en cada tick sería un candidato de LCP nuevo.
       if (count) { const t = format(shown.v); if (count.firstChild) count.firstChild.nodeValue = t; else count.textContent = t; }
