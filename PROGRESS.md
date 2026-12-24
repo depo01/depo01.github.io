@@ -68,7 +68,7 @@ Para ver el build: servir `dist` en el puerto 4400 (`node <skill>/scripts/serve.
 - El build del 2026-11-12 pasa (`tsc -b` + vite + SSR + prerender: 6 rutas + 404 + sitemap + robots). Las mediciones de arriba no se repitieron.
 
 ## Pendientes / decisiones del dueño
-1. **Foto** más grande (mínimo 600 × 720 px): la actual, `public/foto-josue.webp`, sale de una de 96 × 96, pasada a tinta del sitio con fondo transparente.
+1. **Foto** de al menos 600 × 720 px en `about.photo`. La de Outlook (96 × 96) se probó en círculo y en tinta, y se descartó: se ve mal.
 2. **Formulario directo**: crear cuenta en Formspree (u otro) y poner la URL en `contact.formEndpoint`.
 3. **Cifras reales** (antes y después) de los casos actuales, y permiso para capturas.
 4. **Fechas** de cada empleo, también en el CV.

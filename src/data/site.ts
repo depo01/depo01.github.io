@@ -216,7 +216,7 @@ export const contact = {
 };
 
 export const about = {
-  photo: '/foto-josue.webp', // retrato en tinta (#0a0d24) con fondo transparente; el original mide 96 × 96
+  photo: '', // sin foto no se muestra nada; poner aquí la ruta de una de al menos 600 × 720 px
   photoAlt: 'Retrato de Josué Batista',
   now: 'Hoy soy analista de tecnologías emergentes en ARS Primera, donde llevo la automatización y la IA a procesos internos.',
 };
