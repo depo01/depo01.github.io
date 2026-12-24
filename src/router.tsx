@@ -31,4 +31,4 @@ export function StaticRouter({ url, children }: { url: string; children: ReactNo
   return <Ctx value={value}>{children}</Ctx>;
 }
 
-export const CASE_RE = /^\/work\/([^/]+)\/?$/;
+export const CASE_RE = /^(?:\/en)?\/work\/([^/]+)\/?$/;

@@ -6,11 +6,11 @@ import { pathToFileURL } from 'node:url';
 
 const dist = path.resolve('dist');
 const ssr = path.resolve('dist-ssr/entry-server.js');
-const { render, routes, routeMeta, site } = await import(pathToFileURL(ssr).href);
+const { render, routes, routeMeta, resolve, site } = await import(pathToFileURL(ssr).href);
 let template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 
 // CSS crítico en línea: el primer pintado no espera a otra petición (rutas de fuente absolutas, seguras).
-template = template.replace(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/, (_, href) => {
+template = template.replace(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/g, (_, href) => {
   const css = fs.readFileSync(path.join(dist, href), 'utf8');
   return `<style>${css}</style>`;
 });
@@ -23,8 +23,10 @@ const esc =(s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g,
 
 function page(url) {
   const m = routeMeta(url);
+  const r = resolve(url);
   let html = template.replace('<!--app-html-->', render(url));
   html = html
+    .replace('<html lang="es">', `<html lang="${r.lang}">`)
     .replace(/<title>.*?<\/title>/, `<title>${esc(m.title)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*/, `$1${esc(m.description)}`)
     .replace(/(<meta property="og:title" content=")[^"]*/, `$1${esc(m.title)}`)
@@ -37,11 +39,15 @@ function page(url) {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: site.name,
-    jobTitle: site.role,
+    jobTitle: r.c.site.role,
     url: site.url,
     email: `mailto:${site.email}`,
   };
-  return html.replace('</head>', `${preload}<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script></head>`);
+  const [esUrl, enUrl] = r.lang === 'es' ? [url, r.alternate] : [r.alternate, url];
+  const alternates = r.known
+    ? `<link rel="alternate" hreflang="es" href="${site.url}${esUrl}" /><link rel="alternate" hreflang="en" href="${site.url}${enUrl}" /><link rel="alternate" hreflang="x-default" href="${site.url}${esUrl}" />`
+    : '';
+  return html.replace('</head>', `${alternates}${preload}<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script></head>`);
 }
 
 for (const url of routes) {

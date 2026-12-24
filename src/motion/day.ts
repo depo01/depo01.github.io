@@ -38,14 +38,15 @@ function skyAt(h: number): number[] {
 }
 
 function label(h: number, held: boolean) {
-  if (held) return 'Detenido';
-  if (h < 5) return 'Noche';
-  if (h < 7) return 'Amanecer';
-  if (h < 11) return 'Mañana';
-  if (h < 14) return 'Mediodía';
-  if (h < 18) return 'Tarde';
-  if (h < 20.5) return 'Atardecer';
-  return 'Noche';
+  const es = document.documentElement.lang !== 'en'; // lo fija el prerender; cambiar de idioma recarga la página
+  if (held) return es ? 'Detenido' : 'On hold';
+  if (h < 5) return es ? 'Noche' : 'Night';
+  if (h < 7) return es ? 'Amanecer' : 'Sunrise';
+  if (h < 11) return es ? 'Mañana' : 'Morning';
+  if (h < 14) return es ? 'Mediodía' : 'Noon';
+  if (h < 18) return es ? 'Tarde' : 'Afternoon';
+  if (h < 20.5) return es ? 'Atardecer' : 'Sunset';
+  return es ? 'Noche' : 'Night';
 }
 
 /** Centro del sol (fracción del viewport) según la hora. */

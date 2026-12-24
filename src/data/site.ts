@@ -8,7 +8,7 @@ export const site = {
   phone: '+1 829 815 3395',
   whatsapp: '18298153395', // formato wa.me: solo dígitos con código de país
   email: 'josuebatista01p@gmail.com', // placeholder: confirmar que este es el correo público
-  cv: '/cv-josue-batista.pdf', // PDF en public/ (CV_Malber_Batista_v2)
+  cv: '/cv-josue-batista.pdf', // PDF en public/ (CV_Malber_Batista_v3)
   github: 'https://github.com/depo01',
   linkedin: 'https://www.linkedin.com/in/malber-batista', // sin parámetros de seguimiento (utm)
   description:
@@ -167,6 +167,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'crm-medico',
+    image: { src: '/work/crm-demo.png', alt: 'Resumen de la demo: totales, citas por día y próximas citas, con datos ficticios' },
+    demo: '/demo/crm/',
     featured: true,
     category: 'Aplicaciones web',
     title: 'CRM médico',
@@ -180,6 +182,7 @@ export const projects: Project[] = [
     sections: [
       { h: 'Qué resuelve', p: 'Una aplicación de gestión para consultorios: pacientes, citas y facturación en el mismo lugar.' },
       { h: 'Cómo está hecho', p: 'Interfaz en React, API en FastAPI y datos en PostgreSQL. Los dashboards analíticos de Power BI se integran dentro de la aplicación.' },
+      { h: 'La demo', p: 'Una versión pequeña que hice para este portafolio, con datos inventados. Corre solo en el navegador, sin el backend ni Power BI: puedes agregar pacientes, agendar citas y registrar pagos.' },
     ],
     bg: '#ff4a2a',
     fg: '#0a0d24',
@@ -187,7 +190,7 @@ export const projects: Project[] = [
 ];
 
 // Filtros: «Destacados» (vista inicial), «Todos» y las categorías en el orden en que aparecen.
-export const categories = ['Destacados', 'Todos', ...new Set(projects.map((p) => p.category))];
+export const categories: string[] = ['Destacados', 'Todos', ...new Set(projects.map((p) => p.category))];
 
 export const method = [
   { n: '1', t: 'Mirar', d: 'Primero observo la tarea tal como se hace hoy: quién la repite, cuándo y con qué herramientas.' },

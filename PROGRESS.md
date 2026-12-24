@@ -54,6 +54,12 @@ Para ver el build: servir `dist` en el puerto 4400 (`node <skill>/scripts/serve.
 - CV regenerado desde Word (`CV_Malber_Batista_v3.docx`), sin marca de agua y con el empleo actual.
 - Corregidos desbordes de títulos en móvil y tablet, y la inicial de portada que tapaba el resumen.
 
+- Quitados los testimonios (sin aprobar), las imágenes de prueba, la foto de ejemplo y dos casos genéricos. El índice abre en «Destacados» (`featured` en `site.ts`).
+- Demo del CRM en `/demo/crm/` (`src/demo/`, página aparte, datos ficticios en memoria). Captura en `public/work/crm-demo.png`.
+- Versión en inglés bajo `/en/`: textos en `src/data/site.en.ts` y `src/data/ui.ts`; idioma por ruta en `src/i18n.ts`. Un caso nuevo en `site.ts` necesita su traducción en `site.en.ts`.
+- Formulario: si el correo no se abre, ofrece enviar el mensaje por WhatsApp. Sigue sin `formEndpoint`.
+- Loader más corto: 3,6-3,8 s con red y CPU lentas simuladas.
+
 ## Estado de calidad (último dato medido, 2026-11-06)
 - Críticos externos: 6,9 y luego 7,7. No se repasó después de los últimos arreglos ni de las secciones nuevas.
 - 0 errores de consola, 0 overflow, 0 violaciones axe, auditoría 0 FAIL / 0 WARN, LCP móvil ≈ 1 s.
@@ -62,15 +68,10 @@ Para ver el build: servir `dist` en el puerto 4400 (`node <skill>/scripts/serve.
 - El build del 2026-11-12 pasa (`tsc -b` + vite + SSR + prerender: 6 rutas + 404 + sitemap + robots). Las mediciones de arriba no se repitieron.
 
 ## Pendientes / decisiones del dueño
-1. **Testimonios**: pedir a Gerson Cabreja y a Jeso Heredia que aprueben (o reemplacen) el texto antes de difundir la web; si no aprueban, quitarlos o dejar solo los aprobados. Confirmar ortografía "Jeso" y el tratamiento "Ing.". Opcional: poner empresa en el cargo.
-2. **Foto**: sigue `foto-placeholder.svg` (decisión del dueño: dejarla así por ahora). Reemplazar por una real en `public/` y ajustar `about.photo`/`photoAlt`.
-3. **Textos marcados "ejemplo"** en `site.ts`: inglés "Intermedio (ejemplo)", `about.now` ("Hoy busco…"). Salen públicos tal cual.
-4. Confirmar **correo público y teléfono** visibles en la web y en el CV (cualquiera los puede copiar).
-5. Regenerar `og.png` con `og.mjs` si hace falta (el dominio ya es `depo01.github.io`).
-6. Revisar el texto de "Cómo automatizo" (lo redacté yo desde el CV).
-7. Aportar **resultados y capturas reales** de CRM Médico, Sistema de Gestión Interna y Dashboard Analítico (hoy sin cifras, sin imágenes). Es lo que más subiría Diseño y Contenido.
-8. Fechas reales de Dominican Watchman (hoy "Antes") y años de estudios/certificaciones (hoy sin fechas). En el CV la empresa figura como "Dominican Watchman"; en el testimonio de Gerson, "Dominican Watchman National": unificar.
-9. Actualizar `DESIGN.md` con el contenido basado en el CV, la sección Estudios y el contacto por WhatsApp.
-10. Pasar un tercer crítico externo y repetir `shoot.mjs --crawl --nav` + `audit.mjs` sobre el build actual.
-11. Medir rendimiento en un teléfono real; si el loader sigue largo, acortarlo.
-12. Dominio propio (opcional): si se compra uno, configurar en *Settings → Pages → Custom domain* y cambiar `site.url`, `index.html`, y regenerar `og.png`.
+1. **Foto** real: ponerla en `public/` e indicar la ruta en `about.photo`.
+2. **Formulario directo**: crear cuenta en Formspree (u otro) y poner la URL en `contact.formEndpoint`.
+3. **Cifras reales** (antes y después) de los casos actuales, y permiso para capturas.
+4. **Fechas** de cada empleo, también en el CV.
+5. Confirmar el nivel de inglés («Intermedio») y revisar la traducción.
+6. Testimonios: volver a añadirlos solo con textos aprobados por sus autores.
+7. Regenerar `og.png` y actualizar `DESIGN.md` si hace falta.

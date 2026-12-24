@@ -1,6 +1,7 @@
 import { renderToString } from 'react-dom/server';
 import App, { routeMeta } from './App';
 import { projects, site } from './data/site';
+import { resolve } from './i18n';
 import { StaticRouter } from './router';
 
 export function render(url: string) {
@@ -11,5 +12,5 @@ export function render(url: string) {
   );
 }
 
-export const routes = ['/', ...projects.map((p) => `/work/${p.slug}/`)];
-export { routeMeta, site };
+export const routes = ['/', '/en/'].flatMap((b) => [b, ...projects.map((p) => `${b}work/${p.slug}/`)]);
+export { resolve, routeMeta, site };
