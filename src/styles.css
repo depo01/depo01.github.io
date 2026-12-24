@@ -333,7 +333,7 @@ body { --t-title: clamp(2rem, 0.8rem + 3.9vw, 5.2rem); }
 @media (max-width: 767px) { .nf__title { font-size: 8.2vw; } }
 
 /* ───────── Sobre mí: foto y estado actual ───────── */
-.about__photo { width: 96px; height: 96px; object-fit: cover; border-radius: 50%; }
+.about__photo { width: 13rem; height: auto; border-bottom: 1px solid var(--c-fg); }
 .about__side .about__now { font-size: var(--t-body); font-weight: 700; border-left: 2px solid var(--c-fg); padding-left: var(--u); }
 
 
